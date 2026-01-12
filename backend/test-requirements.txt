@@ -1,0 +1,11 @@
+# Testing dependencies for AI Meeting Monitor
+pytest>=7.0.0
+pytest-cov>=4.0.0
+pytest-mock>=3.10.0
+pytest-html>=3.1.0
+pytest-xdist>=3.0.0
+pytest-timeout>=2.1.0
+coverage>=7.0.0
+faker>=18.0.0  # For generating test data
+factory-boy>=3.2.0  # For model factories
+responses>=0.23.0  # For mocking HTTP responses

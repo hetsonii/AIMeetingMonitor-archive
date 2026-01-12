@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+CAUTION: Do not modify this file unless you know what you are doing.
+ Unexpected results may occur if the code is changed deliberately.
+-->
+<dbmodel pgmodeler-ver="1.2.1" use-changelog="false" max-obj-count="9"
+	 gen-disabled-objs-code="false" show-sys-schemas-rects="true"
+	 last-position="0,-73" last-zoom="0.35" scene-rect="0,-420,2302.92,2124.12"
+	 default-schema="public" default-owner="postgres"
+	 layers="Default layer"
+	 active-layers="0"
+	 layer-name-colors="#000000"
+	 layer-rect-colors="#b4b4b4"
+	 show-layer-names="false" show-layer-rects="false">
+<database name="new_database" is-template="false" allow-conns="true">
+</database>
+
+<schema name="public" layers="0" fill-color="#e1e1e1" name-color="#000000" sql-disabled="true">
+</schema>
+
+<table name="users" layers="0" collapse-mode="2" max-obj-count="16" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="460" y="360"/>
+	<column name="username" not-null="true">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="email">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="salt">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="password">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="created_at">
+		<type name="timestamptz" length="0"/>
+	</column>
+	<column name="updated_at">
+		<type name="timestamptz" length="0"/>
+	</column>
+	<column name="fullname">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="state">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="verification_token">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="verification_token_expiry">
+		<type name="timestamptz" length="0"/>
+	</column>
+	<column name="reset_token">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="reset_token_expiry">
+		<type name="timestamptz" length="0"/>
+	</column>
+	<column name="last_mail_sent">
+		<type name="timestamptz" length="0"/>
+	</column>
+	<column name="photo_url">
+		<type name="text" length="0"/>
+	</column>
+	<constraint name="users_pk" type="pk-constr" table="public.users">
+		<columns names="username" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="calender_items" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="140" y="-60"/>
+	<column name="id" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="item_type">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="created_at">
+		<type name="timestamp" length="0"/>
+	</column>
+	<column name="updated_at">
+		<type name="timestamp" length="0"/>
+	</column>
+	<constraint name="calender_items_pk" type="pk-constr" table="public.calender_items">
+		<columns names="id" ref-type="src-columns"/>
+	</constraint>
+
+	<customidxs object-type="column">
+		<object name="username_users" index="2"/>
+	</customidxs>
+	<customidxs object-type="constraint">
+		<object name="users_fk" index="0"/>
+	</customidxs></table>
+
+<table name="participants" layers="0" collapse-mode="2" max-obj-count="9" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="740" y="860"/>
+	<column name="id" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="name">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="joined_at">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="left_at">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="participation_percent">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="role">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="small_summary">
+		<type name="text" length="0"/>
+	</column>
+	<constraint name="participants_pk" type="pk-constr" table="public.participants">
+		<columns names="id" ref-type="src-columns"/>
+	</constraint>
+
+	<customidxs object-type="column">
+		<object name="id_meetings" index="4"/>
+	</customidxs>
+	<customidxs object-type="constraint">
+		<object name="meetings_fk" index="1"/>
+	</customidxs></table>
+
+<table name="media" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1840" y="400"/>
+	<column name="id" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="file_path">
+		<type name="text" length="0"/>
+	</column>
+	<column name="created_at">
+		<type name="timestamp" length="0"/>
+	</column>
+	<column name="media_type">
+		<type name="text" length="0"/>
+	</column>
+	<constraint name="media_pk" type="pk-constr" table="public.media">
+		<columns names="id" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<table name="meetings" layers="0" collapse-mode="2" max-obj-count="20" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="1300" y="220"/>
+	<column name="id" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="link">
+		<type name="text" length="0"/>
+	</column>
+	<column name="title">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="description">
+		<type name="text" length="0"/>
+	</column>
+	<column name="start_time">
+		<type name="timestamp" length="0"/>
+	</column>
+	<column name="end_time">
+		<type name="timestamp" length="0"/>
+	</column>
+	<column name="created_at">
+		<type name="timestamp" length="0"/>
+	</column>
+	<column name="updated_at">
+		<type name="timestamp" length="0"/>
+	</column>
+	<column name="about_generated">
+		<type name="text" length="0"/>
+	</column>
+	<column name="state">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="bot_join_time">
+		<type name="timestamptz" length="0"/>
+	</column>
+	<column name="bot_leave_time">
+		<type name="timestamptz" length="0"/>
+	</column>
+	<column name="transcript">
+		<type name="text" length="0"/>
+	</column>
+	<column name="summary">
+		<type name="text" length="0"/>
+	</column>
+	<column name="bot_token">
+		<type name="varchar" length="0"/>
+	</column>
+	<constraint name="meetings_pk" type="pk-constr" table="public.meetings">
+		<columns names="id" ref-type="src-columns"/>
+	</constraint>
+
+	<customidxs object-type="column">
+		<object name="id_calender_items" index="12"/>
+		<object name="username_users" index="10"/>
+	</customidxs>
+	<customidxs object-type="constraint">
+		<object name="calender_items_fk" index="2"/>
+		<object name="meetings_uq" index="3"/>
+		<object name="users_fk" index="1"/>
+	</customidxs></table>
+
+<relationship name="users_has_many_meetings" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
+	 custom-color="#8779c2"
+	 src-table="public.users"
+	 dst-table="public.meetings"
+	 src-required="false" dst-required="false"/>
+
+<relationship name="meetings_has_many_participants" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
+	 custom-color="#3310de"
+	 src-table="public.meetings"
+	 dst-table="public.participants"
+	 src-required="false" dst-required="false">
+	<label ref-type="name-label">
+		<position x="-2.80699" y="-45.3421"/>
+	</label>
+</relationship>
+
+<table name="highlights" layers="0" collapse-mode="2" max-obj-count="10" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="80" y="800"/>
+	<column name="id" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="highlight_type">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="transcript_from">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="transcript_to">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="summary_from">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="summary_to">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="action_item_time">
+		<type name="timestamptz" length="0"/>
+	</column>
+	<column name="description">
+		<type name="text" length="0"/>
+	</column>
+	<constraint name="highlights_pk" type="pk-constr" table="public.highlights">
+		<columns names="id" ref-type="src-columns"/>
+	</constraint>
+
+	<customidxs object-type="column">
+		<object name="id_calender_items" index="7"/>
+	</customidxs>
+	<customidxs object-type="constraint">
+		<object name="calender_items_fk" index="1"/>
+		<object name="highlights_uq" index="2"/>
+	</customidxs></table>
+
+<relationship name="users_has_many_calender_items" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
+	 custom-color="#62dcf1"
+	 src-table="public.users"
+	 dst-table="public.calender_items"
+	 src-required="false" dst-required="false"/>
+
+<relationship name="meetings_has_one_calender_items" type="rel11" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
+	 custom-color="#e42163"
+	 src-table="public.calender_items"
+	 dst-table="public.meetings"
+	 src-required="false" dst-required="false">
+	<label ref-type="name-label">
+		<position x="160.693" y="61.267"/>
+	</label>
+</relationship>
+
+<relationship name="highlights_has_one_calender_items" type="rel11" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
+	 custom-color="#bce251"
+	 src-table="public.calender_items"
+	 dst-table="public.highlights"
+	 src-required="false" dst-required="false"/>
+
+<relationship name="many_highlights_has_many_participants" type="relnn" layers="0"
+	 src-col-pattern="{sc}_{st}" dst-col-pattern="{sc}_{dt}"
+	 pk-pattern="{gt}_pk" uq-pattern="{gt}_uq"
+	 src-fk-pattern="{st}_fk" dst-fk-pattern="{dt}_fk"
+	 pk-col-pattern="id"
+	 fk-idx-pattern="{gt}_idx"
+	 custom-color="#d27bf2"
+	 src-table="public.highlights"
+	 dst-table="public.participants"
+	 src-required="false" dst-required="false"
+	 table-name="many_highlights_has_many_participants"/>
+
+<table name="security_questions" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="860" y="-60"/>
+	<column name="id" not-null="true">
+		<type name="serial" length="0"/>
+	</column>
+	<column name="question">
+		<type name="text" length="0"/>
+	</column>
+	<column name="salt">
+		<type name="varchar" length="0"/>
+	</column>
+	<column name="answer_hash">
+		<type name="varchar" length="0"/>
+	</column>
+	<constraint name="security_questions_pk" type="pk-constr" table="public.security_questions">
+		<columns names="id" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<relationship name="users_has_many_security_questions" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
+	 custom-color="#369b3b"
+	 src-table="public.users"
+	 dst-table="public.security_questions"
+	 src-required="false" dst-required="false"/>
+
+<relationship name="meetings_has_many_media" type="rel1n" layers="0"
+	 src-col-pattern="{sc}_{st}"
+	 pk-pattern="{dt}_pk" uq-pattern="{dt}_uq"
+	 src-fk-pattern="{st}_fk"
+	 fk-idx-pattern="{st}_idx"
+	 custom-color="#626083"
+	 src-table="public.meetings"
+	 dst-table="public.media"
+	 src-required="false" dst-required="false"/>
+
+</dbmodel>

@@ -1,0 +1,78 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: amm-postgres
+    environment:
+      POSTGRES_DB: amm
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - amm-network
+
+  # Backend Application
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: amm-backend
+    environment:
+      # Database Configuration
+      DATABASE_URL: postgresql+psycopg2://postgres:${DB_PASSWORD:-postgres}@db:5432/amm
+      # Security
+      SECRET_KEY: ${SECRET_KEY:-}
+      
+      # Application Configuration
+      WEBHOST: ${WEBHOST:-http://localhost:5000}
+      BOT_URL: ${BOT_URL:-http://localhost:3000}
+      SERVICE_TOKEN: ${SERVICE_TOKEN:-supersecrettoken}
+      # CORS Configuration
+      # FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+
+      CORS_ALLOW_ORIGINS: ${CORS_ALLOW_ORIGINS:-http://localhost:5111,http://localhost:5173}
+      
+      # Google OAuth Configuration
+      GOOGLE_TOKEN_FILE: ${GOOGLE_TOKEN_FILE:-token.json}
+    user: "${UID_GID}"
+
+
+    volumes:
+      # Mount credentials (optional, for Google OAuth)
+      - ./credentials.json:/app/credentials.json:ro
+      - ./token.json:/app/token.json
+      # Mount logs
+      - ./logs:/app/logs
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - amm-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  amm-network:
+    driver: bridge

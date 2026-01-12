@@ -1,0 +1,141 @@
+.realtime-card h3 {
+  margin: 0;
+}
+
+.realtime-card__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.realtime-card__status {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.realtime-chart {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.realtime-chart__donut {
+  position: relative;
+  width: 240px;
+  height: 240px;
+}
+
+.realtime-chart__labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.realtime-label-chip {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.15);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #0f172a;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.realtime-label-chip--center {
+  text-align: center;
+}
+
+.realtime-label-chip--right {
+  text-align: right;
+}
+
+.realtime-label-chip--left {
+  text-align: left;
+}
+
+.realtime-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.realtime-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.realtime-legend__pill {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.realtime-legend__meta {
+  flex: 1;
+}
+
+.realtime-legend__name {
+  display: block;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.realtime-legend__email {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.realtime-legend__share {
+  font-weight: 600;
+}
+
+.realtime-chart__track {
+  color: #e2e8f0;
+}
+
+.realtime-card__empty {
+  margin-top: 1.25rem;
+  border: 1px dashed rgba(148, 163, 184, 0.6);
+  border-radius: 16px;
+  padding: 1rem;
+  text-align: center;
+  background: rgba(241, 245, 249, 0.7);
+}
+
+.realtime-card__empty--inline {
+  margin-top: 0.75rem;
+}
+
+.realtime-card__empty-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.35rem;
+}
+
+.realtime-card__empty-title {
+  margin: 0;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.realtime-card__empty-text {
+  margin: 0.2rem 0 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}

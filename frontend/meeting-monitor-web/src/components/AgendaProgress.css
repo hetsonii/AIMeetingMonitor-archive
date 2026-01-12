@@ -1,0 +1,191 @@
+.agenda-progress__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 1.3rem 1.4rem;
+  border: 1px solid #dbeafe;
+  border-radius: 20px;
+  background: radial-gradient(circle at top right, rgba(191, 219, 254, 0.55), rgba(219, 234, 254, 0.25));
+}
+
+.agenda-progress__header-text h4 {
+  margin: 0.2rem 0;
+  font-size: 1.1rem;
+  color: #0f172a;
+}
+
+.agenda-progress__eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #1d4ed8;
+  margin: 0;
+}
+
+.agenda-progress__hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+}
+
+.agenda-progress__controls {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.agenda-progress__state-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+
+.agenda-progress__button {
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0f172a;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, transform 0.15s ease, background 0.2s ease;
+}
+
+.agenda-progress__button:hover:not(:disabled) {
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+  transform: translateY(-1px);
+}
+
+.agenda-progress__button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.agenda-progress__button--primary {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #fff;
+  border: none;
+}
+
+.agenda-progress__button--ghost {
+  background: transparent;
+  border-color: rgba(59, 130, 246, 0.5);
+  color: #1d4ed8;
+}
+
+.agenda-progress__timer {
+  margin-top: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 16px;
+  background: #f8fafc;
+}
+
+.agenda-progress__timer-value {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.15rem;
+}
+
+.agenda-progress__timer-label {
+  font-size: 0.9rem;
+  color: #475569;
+  margin-bottom: 0.5rem;
+}
+
+.agenda-progress__bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.agenda-progress__bar-fill {
+  height: 100%;
+  background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+  transition: width 0.3s ease;
+}
+
+.agenda-progress__actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.agenda-progress__footnote {
+  margin-top: 0.7rem;
+  font-size: 0.8rem;
+}
+
+body.theme-dark .agenda-progress__header {
+  border-color: rgba(148, 163, 184, 0.28);
+  background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.2), rgba(30, 41, 59, 0.75));
+}
+
+body.theme-dark .agenda-progress__header-text h4 {
+  color: #f8fafc;
+}
+
+body.theme-dark .agenda-progress__eyebrow {
+  color: #c7d2fe;
+}
+
+body.theme-dark .agenda-progress__hint {
+  color: #cbd5f5;
+}
+
+body.theme-dark .agenda-progress__state-badge {
+  background: rgba(99, 102, 241, 0.25);
+  color: #e0e7ff;
+}
+
+body.theme-dark .agenda-progress__button {
+  background: rgba(15, 23, 42, 0.65);
+  border-color: rgba(148, 163, 184, 0.35);
+  color: #e2e8f0;
+}
+
+body.theme-dark .agenda-progress__button--ghost {
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(99, 102, 241, 0.35);
+  color: #c7d2fe;
+}
+
+body.theme-dark .agenda-progress__button--primary {
+  border: none;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #f8fafc;
+}
+
+body.theme-dark .agenda-progress__timer {
+  border-color: rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.65);
+}
+
+body.theme-dark .agenda-progress__timer-value {
+  color: #f8fafc;
+}
+
+body.theme-dark .agenda-progress__timer-label {
+  color: #cbd5f5;
+}
+
+body.theme-dark .agenda-progress__bar {
+  background: rgba(51, 65, 85, 0.8);
+}
+
+body.theme-dark .agenda-progress__bar-fill {
+  background: linear-gradient(135deg, #22d3ee, #6366f1);
+}
+
+body.theme-dark .agenda-progress__footnote {
+  color: #cbd5f5;
+}

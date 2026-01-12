@@ -1,0 +1,42 @@
+module.exports = {
+  testEnvironment: 'node',
+  coverageDirectory: 'coverage',
+  collectCoverageFrom: [
+    'src/**/*.js',
+    '!src/**/*.test.js',
+    '!src/**/*.spec.js',
+    '!src/services/discord.service.js',
+    '!src/services/voice.service.js',
+    '!src/services/audio.service.js',
+    '!src/services/audio-processor.service.js',
+    '!src/utils/errors.js',
+    '!**/node_modules/**',
+  ],
+  coverageThreshold: {
+    global: {
+      branches: 75,
+      functions: 85,
+      lines: 85,
+      statements: 85,
+    },
+  },
+  testMatch: [
+    '**/tests/**/*.test.js',
+    '**/tests/**/*.spec.js',
+  ],
+  testPathIgnorePatterns: [
+    '/node_modules/',
+    'tests/unit/discord.service.test.js',
+    'tests/unit/voice.service.test.js',
+    'tests/unit/errors.test.js',
+    'tests/unit/audio.service.test.js',
+    'tests/unit/audio-processor.service.test.js',
+    'tests/unit/controllers.test.js',
+  ],
+  setupFilesAfterEnv: ['<rootDir>/tests/setup.js'],
+  testTimeout: 10000,
+  verbose: true,
+  clearMocks: true,
+  resetMocks: true,
+  restoreMocks: true,
+};

@@ -1,0 +1,21 @@
+# Git mailmap file to consolidate contributor identities
+
+# Format: Proper Name <proper@email> <commit@email>
+
+# Xiang Li - consolidate case variations
+
+Xiang Li <xn548047@dal.ca> <Xn548047@dal.ca>
+
+# Het Soni - consolidate different emails and name variations
+
+Het Soni <kd313225@dal.ca> <21cs068@charusat.edu.in>
+Het Soni <kd313225@dal.ca> hetsonii <kd313225@dal.ca>
+
+# Vatsal Ghoghari - consolidate different emails and name variations
+
+Vatsal Ghoghari <vt535623@dal.ca> <vghoghari82@gmail.com>
+Vatsal Ghoghari <vt535623@dal.ca> Vatsal Rameshchander Ghoghari <vt535623@dal.ca>
+
+# Rohan Macwan - consolidate different emails
+
+Rohan Macwan <wa586441@dal.ca> <rohanmacwan2624@gmail.com>

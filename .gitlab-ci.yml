@@ -1,0 +1,140 @@
+# GitLab CI/CD Pipeline for AI Meeting Monitor Backend
+
+stages:
+  - test
+  - code-quality
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/backend/.cache/pip"
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  pat  DOCKER_DRIVER: overlay2
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - backend/.cache/pip
+    - bot/.cache/npm
+    - bot/node_modules
+
+# ============================================
+# BACKEND TESTS
+# ============================================
+backend_tests:
+  stage: test
+  image: python:3.12-slim
+  before_script:
+    - cd backend
+    - apt-get update && apt-get install -y gcc libpq-dev
+    - pip install --upgrade pip
+    - pip install -r requirements.txt -r test-requirements.txt
+    - pip install pytest-cov
+  script:
+    - python3 tests/run_tests.py
+  coverage: '/TOTAL.*\s+(\d+%)$/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: backend/coverage.xml
+    paths:
+      - backend/htmlcov/
+    expire_in: 1 week
+
+# ============================================
+# BOT TESTS
+# ============================================
+bot_tests:
+  stage: test
+  image: node:18-alpine
+  before_script:
+    - cd bot
+    - npm ci
+    - apk add zip
+  script:
+    - npm test -- --ci --coverage --maxWorkers=2
+    - zip -r coverage.zip coverage/
+  artifacts:
+    paths:
+      - bot/coverage.zip
+    expire_in: 1 week
+  only:
+    changes:
+      - bot/**/*
+      - .gitlab-ci.yml
+
+# ============================================
+# DATA PROCESSING TESTS
+# ============================================
+dataprocessing_tests:
+  stage: test
+  image: python:3.11-slim
+  before_script:
+    - cd dataProcessing
+    - apt-get update && apt-get install -y ffmpeg
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+  script:
+    - python -m pytest tests/ -v --cov=modules --cov=utils --cov-report=term --cov-report=xml:coverage.xml --cov-fail-under=60
+  coverage: '/TOTAL.*\s+(\d+%)$/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: dataProcessing/coverage.xml
+    expire_in: 1 week
+  only:
+    changes:
+      - dataProcessing/**/*
+      - .gitlab-ci.yml
+
+# ============================================
+# BACKEND CODE QUALITY
+# ============================================
+backend_code_quality:
+  stage: code-quality
+  image: python:3.12-slim
+  before_script:
+    - cd backend
+    - pip install flake8 flake8-json
+  script:
+    - flake8 app/ --format=json --output-file=../gl-code-quality-backend.json --exit-zero || true
+  artifacts:
+    reports:
+      codequality: gl-code-quality-backend.json
+    expire_in: 1 week
+  allow_failure: true
+
+# ============================================
+# BOT CODE QUALITY
+# ============================================
+bot_code_quality:
+  stage: code-quality
+  image: node:18-alpine
+  before_script:
+    - cd bot
+    - npm ci
+  script:
+    - npm run lint || true
+  allow_failure: true
+  only:
+    changes:
+      - bot/**/*
+      - .gitlab-ci.yml
+
+# ============================================
+# DATA PROCESSING CODE QUALITY
+# ============================================
+dataprocessing_code_quality:
+  stage: code-quality
+  image: python:3.11-slim
+  before_script:
+    - cd dataProcessing
+    - pip install flake8
+  script:
+    - flake8 modules/ utils/ main.py --max-line-length=120 --statistics || true
+  allow_failure: true
+  only:
+    changes:
+      - dataProcessing/**/*

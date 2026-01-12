@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord Voice Bot API Documentation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #0d1117;
+            color: #c9d1d9;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 280px 1fr 480px;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: #161b22;
+            border-right: 1px solid #30363d;
+            overflow-y: auto;
+            padding: 2rem 0;
+        }
+
+        .sidebar h2 {
+            color: #58a6ff;
+            font-size: 1.1rem;
+            padding: 0 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin: 0;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 0.6rem 1.5rem;
+            color: #8b949e;
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .sidebar a:hover {
+            background: #21262d;
+            color: #58a6ff;
+        }
+
+        .sidebar a.active {
+            background: #21262d;
+            color: #58a6ff;
+            border-left: 3px solid #58a6ff;
+            padding-left: calc(1.5rem - 3px);
+        }
+
+        .nav-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-group-title {
+            color: #8b949e;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Content */
+        .content {
+            overflow-y: auto;
+            padding: 3rem;
+        }
+
+        .content h1 {
+            color: #f0f6fc;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .content h2 {
+            color: #f0f6fc;
+            font-size: 1.8rem;
+            margin: 2.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .content h3 {
+            color: #f0f6fc;
+            font-size: 1.3rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .content h4 {
+            color: #8b949e;
+            font-size: 1rem;
+            margin: 1.5rem 0 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .endpoint {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-right: 1rem;
+        }
+
+        .method.get {
+            background: #1f6feb;
+            color: #fff;
+        }
+
+        .method.post {
+            background: #238636;
+            color: #fff;
+        }
+
+        .method.delete {
+            background: #da3633;
+            color: #fff;
+        }
+
+        .path {
+            font-family: 'Monaco', 'Courier New', monospace;
+            color: #79c0ff;
+            font-size: 1rem;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #0d1117;
+            border: 1px solid #30363d;
+        }
+
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #30363d;
+        }
+
+        th {
+            background: #161b22;
+            color: #f0f6fc;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        td {
+            color: #c9d1d9;
+            font-size: 0.9rem;
+        }
+
+        .param-name {
+            font-family: 'Monaco', 'Courier New', monospace;
+            color: #79c0ff;
+        }
+
+        .param-type {
+            color: #a5d6ff;
+            font-size: 0.85rem;
+        }
+
+        .required {
+            color: #f85149;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Code Panel */
+        .code-panel {
+            background: #010409;
+            border-left: 1px solid #30363d;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .code-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .code-tab {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            color: #8b949e;
+            cursor: pointer;
+            font-size: 0.9rem;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .code-tab:hover {
+            color: #c9d1d9;
+        }
+
+        .code-tab.active {
+            color: #58a6ff;
+            border-bottom-color: #58a6ff;
+        }
+
+        .code-content {
+            display: none;
+        }
+
+        .code-content.active {
+            display: block;
+        }
+
+        pre {
+            margin: 0;
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 1rem;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+
+        .intro {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-left: 3px solid #58a6ff;
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin: 2rem 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .badge.success {
+            background: #238636;
+            color: #fff;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0d1117;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #30363d;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #484f58;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>Discord Voice Bot API</h2>
+            
+            <div class="nav-group">
+                <div class="nav-group-title">Getting Started</div>
+                <ul>
+                    <li><a href="#overview" class="active">Overview</a></li>
+                    <li><a href="#base-url">Base URL</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-group-title">Health</div>
+                <ul>
+                    <li><a href="#health-check">Health Check</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-group-title">Voice</div>
+                <ul>
+                    <li><a href="#voice-join">Join Channel</a></li>
+                    <li><a href="#voice-connections">Get Connections</a></li>
+                    <li><a href="#voice-leave">Leave Channel</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-group-title">Audio Recording</div>
+                <ul>
+                    <li><a href="#audio-start">Start Recording</a></li>
+                    <li><a href="#audio-stop">Stop Recording</a></li>
+                    <li><a href="#audio-status">Recording Status</a></li>
+                    <li><a href="#audio-recordings">Active Recordings</a></li>
+                    <li><a href="#audio-sessions">Session List</a></li>
+                    <li><a href="#audio-download">Download Session</a></li>
+                    <li><a href="#audio-download-user">Download User Audio</a></li>
+                    <li><a href="#audio-delete">Delete Session</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content" id="mainContent">
+            <section id="overview">
+                <h1>Discord Voice Bot API</h1>
+                <div class="intro">
+                    <p>A comprehensive REST API for managing Discord voice bot operations, including voice channel connections, audio recording, and session management.</p>
+                </div>
+            </section>
+
+            <section id="base-url">
+                <h2>Base URL</h2>
+                <pre><code>http://localhost:3000</code></pre>
+            </section>
+
+            <!-- Health Check -->
+            <section id="health-check">
+                <h2>Health Check</h2>
+                <p>Check the health status of the bot and its connection to Discord.</p>
+                
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <span class="path">/api/health</span>
+                </div>
+
+                <h4>Response Fields</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">status</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Health status of the service</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">timestamp</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>ISO 8601 timestamp</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">uptime</span></td>
+                                <td><span class="param-type">number</span></td>
+                                <td>Server uptime in seconds</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">bot.ready</span></td>
+                                <td><span class="param-type">boolean</span></td>
+                                <td>Bot connection status</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">bot.username</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Bot username</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">bot.tag</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Bot tag with discriminator</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">bot.id</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Bot Discord ID</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">bot.guilds</span></td>
+                                <td><span class="param-type">number</span></td>
+                                <td>Number of guilds bot is connected to</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response Example</h4>
+                <pre><code class="language-json">{
+  "status": "healthy",
+  "timestamp": "2025-11-08T03:57:17.506Z",
+  "uptime": 122.932685451,
+  "bot": {
+    "ready": true,
+    "username": "AIProjectBot",
+    "tag": "AIProjectBot#2675",
+    "id": "1429868489421881576",
+    "guilds": 1
+  }
+}</code></pre>
+            </section>
+
+            <!-- Join Voice Channel -->
+            <section id="voice-join">
+                <h2>Join Voice Channel</h2>
+                <p>Connect the bot to a voice channel in a Discord server.</p>
+                
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <span class="path">/api/voice/join</span>
+                </div>
+
+                <h4>Request Body</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Type</th>
+                                <th>Required</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">guildId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td><span class="required">Yes</span></td>
+                                <td>Discord server (guild) ID</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">channelId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td><span class="required">Yes</span></td>
+                                <td>Voice channel ID to join</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response Fields</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">success</span></td>
+                                <td><span class="param-type">boolean</span></td>
+                                <td>Operation success status</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">message</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Status message</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.channelId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>ID of joined channel</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.channelName</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Name of joined channel</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.guildId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Server ID</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.guildName</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Server name</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.status</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Connection status</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response Example</h4>
+                <pre><code class="language-json">{
+  "success": true,
+  "message": "Successfully joined voice channel",
+  "data": {
+    "channelId": "1429870684653224059",
+    "channelName": "General",
+    "guildId": "1429870683827212391",
+    "guildName": "CSCI5308 Project Server",
+    "status": "ready"
+  }
+}</code></pre>
+            </section>
+
+            <!-- Get Voice Connections -->
+            <section id="voice-connections">
+                <h2>Get Voice Connections</h2>
+                <p>Retrieve all active voice channel connections.</p>
+                
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <span class="path">/api/voice/connections</span>
+                </div>
+
+                <h4>Response Fields</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">success</span></td>
+                                <td><span class="param-type">boolean</span></td>
+                                <td>Operation success status</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.count</span></td>
+                                <td><span class="param-type">number</span></td>
+                                <td>Number of active connections</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.connections</span></td>
+                                <td><span class="param-type">array</span></td>
+                                <td>Array of connection objects</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">connections[].guildId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Server ID</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">connections[].guildName</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Server name</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">connections[].status</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Connection status</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response Example (With Connections)</h4>
+                <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "count": 1,
+    "connections": [
+      {
+        "guildId": "1429870683827212391",
+        "guildName": "CSCI5308 Project Server",
+        "status": "ready"
+      }
+    ]
+  }
+}</code></pre>
+
+                <h4>Response Example (No Connections)</h4>
+                <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "count": 0,
+    "connections": []
+  }
+}</code></pre>
+            </section>
+
+            <!-- Leave Voice Channel -->
+            <section id="voice-leave">
+                <h2>Leave Voice Channel</h2>
+                <p>Disconnect the bot from a voice channel.</p>
+                
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <span class="path">/api/voice/leave</span>
+                </div>
+
+                <h4>Request Body</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Type</th>
+                                <th>Required</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">guildId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td><span class="required">Yes</span></td>
+                                <td>Discord server (guild) ID</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response Fields</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">success</span></td>
+                                <td><span class="param-type">boolean</span></td>
+                                <td>Operation success status</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">message</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Status message</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.guildId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Server ID</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.guildName</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Server name</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response Example</h4>
+                <pre><code class="language-json">{
+  "success": true,
+  "message": "Successfully left voice channel",
+  "data": {
+    "guildId": "1429870683827212391",
+    "guildName": "CSCI5308 Project Server"
+  }
+}</code></pre>
+            </section>
+
+            <!-- Start Recording -->
+            <section id="audio-start">
+                <h2>Start Recording</h2>
+                <p>Begin recording audio from a voice channel. The bot must be connected to the channel first.</p>
+                
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <span class="path">/api/audio/start</span>
+                </div>
+
+                <h4>Request Body</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Type</th>
+                                <th>Required</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">guildId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td><span class="required">Yes</span></td>
+                                <td>Discord server (guild) ID</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">saveSeparateUsers</span></td>
+                                <td><span class="param-type">boolean</span></td>
+                                <td>No</td>
+                                <td>Save separate audio files per user</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response Fields</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">success</span></td>
+                                <td><span class="param-type">boolean</span></td>
+                                <td>Operation success status</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">message</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Status message</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.sessionId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Unique session identifier</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.guildId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Server ID</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.guildName</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Server name</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.startTime</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>ISO 8601 timestamp</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.recordingDir</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Directory path for recordings</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.options</span></td>
+                                <td><span class="param-type">object</span></td>
+                                <td>Recording options</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response Example</h4>
+                <pre><code class="language-json">{
+  "success": true,
+  "message": "Recording started successfully (MP3 format)",
+  "data": {
+    "sessionId": "CSCI5308_Project_Server_2025-11-08T04-12-17",
+    "guildId": "1429870683827212391",
+    "guildName": "CSCI5308 Project Server",
+    "startTime": "2025-11-08T04:12:17.209Z",
+    "recordingDir": "/app/recordings/CSCI5308_Project_Server_2025-11-08T04-12-17",
+    "options": {
+      "format": "mp3",
+      "saveSeparateUsers": true
+    }
+  }
+}</code></pre>
+            </section>
+
+            <!-- Stop Recording -->
+            <section id="audio-stop">
+                <h2>Stop Recording</h2>
+                <p>Stop the current recording session and retrieve detailed analytics.</p>
+                
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <span class="path">/api/audio/stop</span>
+                </div>
+
+                <h4>Request Body</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Type</th>
+                                <th>Required</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">guildId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td><span class="required">Yes</span></td>
+                                <td>Discord server (guild) ID</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response Fields</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">success</span></td>
+                                <td><span class="param-type">boolean</span></td>
+                                <td>Operation success status</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">message</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Status message</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.sessionId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Session identifier</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.duration</span></td>
+                                <td><span class="param-type">number</span></td>
+                                <td>Duration in seconds</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.durationFormatted</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Human-readable duration</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.userCount</span></td>
+                                <td><span class="param-type">number</span></td>
+                                <td>Number of users recorded</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.users</span></td>
+                                <td><span class="param-type">array</span></td>
+                                <td>Array of user recording data</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.analytics</span></td>
+                                <td><span class="param-type">object</span></td>
+                                <td>Detailed session analytics</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response Example</h4>
+                <pre><code class="language-json">{
+  "success": true,
+  "message": "Recording stopped successfully",
+  "data": {
+    "sessionId": "CSCI5308_Project_Server_2025-11-08T04-12-17",
+    "guildId": "1429870683827212391",
+    "guildName": "CSCI5308 Project Server",
+    "startTime": "2025-11-08T04:12:17.209Z",
+    "endTime": "2025-11-08T04:17:08.336Z",
+    "duration": 291,
+    "durationFormatted": "4m 51s",
+    "userCount": 1,
+    "users": [
+      {
+        "userId": "745826536732622868",
+        "username": "asmilybun",
+        "directory": "745826536732622868_asmilybun",
+        "fileName": "asmilybun_recording.mp3",
+        "bytesProcessed": 1182720
+      }
+    ],
+    "options": {
+      "format": "mp3",
+      "saveSeparateUsers": true
+    },
+    "analytics": {
+      "generatedAt": "2025-11-08T04:17:08.336Z",
+      "session": {
+        "sessionId": "CSCI5308_Project_Server_2025-11-08T04-12-17",
+        "guildName": "CSCI5308 Project Server",
+        "startTime": "2025-11-08T04:12:17.209Z",
+        "totalDuration": 291,
+        "totalDurationFormatted": "4m 51s",
+        "participantCount": 1
+      },
+      "aggregateStats": {
+        "totalSpeakingTime": 10,
+        "totalSpeakingTimeFormatted": "10s",
+        "averageSpeakingTimePerUser": 10,
+        "averageSpeakingTimePerUserFormatted": "10s",
+        "totalBytesProcessed": 1182720,
+        "totalBytesProcessedFormatted": "1.13 MB",
+        "totalAudioChunks": 308,
+        "averageChunkSize": 3840,
+        "speakingCoverage": 3
+      },
+      "userAnalytics": [
+        {
+          "userId": "745826536732622868",
+          "username": "asmilybun",
+          "speakingTime": 10,
+          "speakingTimeFormatted": "10s",
+          "silenceTime": 0,
+          "silenceTimeFormatted": "0s",
+          "totalBytes": 1182720,
+          "totalBytesFormatted": "1.13 MB",
+          "audioChunks": 308,
+          "averageChunkSize": 3840,
+          "peakChunkSize": 3840,
+          "startTime": "2025-11-08T04:16:55.097Z",
+          "endTime": "2025-11-08T04:17:05.335Z",
+          "rank": 1,
+          "speakingPercentage": 100
+        }
+      ],
+      "insights": [
+        {
+          "type": "top_speaker",
+          "message": "asmilybun was the most active speaker",
+          "details": {
+            "username": "asmilybun",
+            "speakingTime": "10s",
+            "percentage": 100
+          }
+        },
+        {
+          "type": "low_activity",
+          "message": "Low speaking activity detected",
+          "details": {
+            "coverage": "3% of meeting time had active speaking"
+          }
+        }
+      ]
+    }
+  }
+}</code></pre>
+            </section>
+
+            <!-- Recording Status -->
+            <section id="audio-status">
+                <h2>Recording Status</h2>
+                <p>Get the current status of an active recording session.</p>
+                
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <span class="path">/api/audio/status/{guildId}</span>
+                </div>
+
+                <h4>Path Parameters</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">guildId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Discord server (guild) ID</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response Fields</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">success</span></td>
+                                <td><span class="param-type">boolean</span></td>
+                                <td>Operation success status</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.sessionId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Session identifier</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.isRecording</span></td>
+                                <td><span class="param-type">boolean</span></td>
+                                <td>Recording status</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.duration</span></td>
+                                <td><span class="param-type">number</span></td>
+                                <td>Current duration in seconds</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.userCount</span></td>
+                                <td><span class="param-type">number</span></td>
+                                <td>Number of users in recording</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.users</span></td>
+                                <td><span class="param-type">array</span></td>
+                                <td>Array of user data</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.processing</span></td>
+                                <td><span class="param-type">object</span></td>
+                                <td>Processing status information</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response Example</h4>
+                <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "sessionId": "CSCI5308_Project_Server_2025-11-08T04-12-17",
+    "guildId": "1429870683827212391",
+    "guildName": "CSCI5308 Project Server",
+    "startTime": "2025-11-08T04:12:17.209Z",
+    "duration": 33,
+    "durationFormatted": "33s",
+    "userCount": 0,
+    "isRecording": true,
+    "users": [],
+    "processing": {
+      "isProcessing": false,
+      "progress": 0,
+      "stage": "recording",
+      "message": "Recording in progress"
+    }
+  }
+}</code></pre>
+            </section>
+
+            <!-- Active Recordings -->
+            <section id="audio-recordings">
+                <h2>Active Recordings</h2>
+                <p>Get a list of all currently active recording sessions.</p>
+                
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <span class="path">/api/audio/recordings</span>
+                </div>
+
+                <h4>Response Fields</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">success</span></td>
+                                <td><span class="param-type">boolean</span></td>
+                                <td>Operation success status</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.count</span></td>
+                                <td><span class="param-type">number</span></td>
+                                <td>Number of active recordings</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.recordings</span></td>
+                                <td><span class="param-type">array</span></td>
+                                <td>Array of recording objects</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response Example</h4>
+                <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "count": 1,
+    "recordings": [
+      {
+        "sessionId": "CSCI5308_Project_Server_2025-11-08T04-12-17",
+        "guildId": "1429870683827212391",
+        "guildName": "CSCI5308 Project Server",
+        "startTime": "2025-11-08T04:12:17.209Z",
+        "duration": 69,
+        "userCount": 0
+      }
+    ]
+  }
+}</code></pre>
+            </section>
+
+            <!-- Session List -->
+            <section id="audio-sessions">
+                <h2>Session List</h2>
+                <p>Retrieve a list of all completed recording sessions.</p>
+                
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <span class="path">/api/audio/sessions</span>
+                </div>
+
+                <h4>Response Fields</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">success</span></td>
+                                <td><span class="param-type">boolean</span></td>
+                                <td>Operation success status</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.count</span></td>
+                                <td><span class="param-type">number</span></td>
+                                <td>Number of sessions</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">data.sessions</span></td>
+                                <td><span class="param-type">array</span></td>
+                                <td>Array of session objects</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">sessions[].sessionId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Unique session identifier</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">sessions[].recordingType</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>"separate" or "combined"</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">sessions[].users</span></td>
+                                <td><span class="param-type">array</span></td>
+                                <td>Array of participant data</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response Example</h4>
+                <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "count": 6,
+    "sessions": [
+      {
+        "sessionId": "CSCI5308_Project_Server_2025-11-03T13-10-45",
+        "guildId": "1429870683827212391",
+        "guildName": "CSCI5308 Project Server",
+        "startTime": "2025-11-03T13:10:45.467Z",
+        "endTime": "2025-11-03T13:12:17.165Z",
+        "duration": 91,
+        "durationFormatted": "1m 31s",
+        "userCount": 1,
+        "recordingType": "separate",
+        "users": [
+          {
+            "userId": "745826536732622868",
+            "username": "asmilybun",
+            "directory": "745826536732622868_asmilybun",
+            "fileName": "asmilybun_recording.mp3",
+            "bytesProcessed": 15951360,
+            "filePath": "/api/audio/sessions/CSCI5308_Project_Server_2025-11-03T13-10-45/users/745826536732622868_asmilybun/files/asmilybun_recording.mp3"
+          }
+        ],
+        "files": [],
+        "options": {
+          "format": "mp3",
+          "saveSeparateUsers": true
+        }
+      }
+    ]
+  }
+}</code></pre>
+            </section>
+
+            <!-- Download Session -->
+            <section id="audio-download">
+                <h2>Download Session</h2>
+                <p>Download the combined audio file for a recording session.</p>
+                
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <span class="path">/api/audio/sessions/{sessionId}/download</span>
+                </div>
+
+                <h4>Path Parameters</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">sessionId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Session identifier</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response</h4>
+                <p>Returns an MP3 audio file with <code>Content-Type: audio/mpeg</code></p>
+            </section>
+
+            <!-- Download User Audio -->
+            <section id="audio-download-user">
+                <h2>Download User Audio</h2>
+                <p>Download the audio file for a specific user from a recording session.</p>
+                
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <span class="path">/api/audio/sessions/{sessionId}/users/{userDirectory}/files/{fileName}</span>
+                </div>
+
+                <h4>Path Parameters</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">sessionId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Session identifier</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">userDirectory</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>User directory name (e.g., "745826536732622868_asmilybun")</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">fileName</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Audio file name (e.g., "asmilybun_recording.mp3")</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response</h4>
+                <p>Returns an MP3 audio file with <code>Content-Type: audio/mpeg</code></p>
+            </section>
+
+            <!-- Delete Session -->
+            <section id="audio-delete">
+                <h2>Delete Session</h2>
+                <p>Delete a recording session and all associated files.</p>
+                
+                <div class="endpoint">
+                    <span class="method delete">DELETE</span>
+                    <span class="path">/api/audio/sessions/{sessionId}</span>
+                </div>
+
+                <h4>Path Parameters</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">sessionId</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Session identifier to delete</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response Fields</h4>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">success</span></td>
+                                <td><span class="param-type">boolean</span></td>
+                                <td>Operation success status</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">message</span></td>
+                                <td><span class="param-type">string</span></td>
+                                <td>Status message</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Response Example</h4>
+                <pre><code class="language-json">{
+  "success": true,
+  "message": "Session deleted successfully"
+}</code></pre>
+            </section>
+        </div>
+
+        <!-- Code Panel -->
+        <div class="code-panel" id="codePanel">
+            <div class="code-tabs">
+                <button class="code-tab active" data-lang="curl">cURL</button>
+                <button class="code-tab" data-lang="javascript">JavaScript</button>
+                <button class="code-tab" data-lang="python">Python</button>
+            </div>
+            
+            <div id="curl" class="code-content active">
+                <pre><code class="language-bash">curl -X 'GET' \
+  'http://localhost:3000/api/health' \
+  -H 'accept: application/json'</code></pre>
+            </div>
+            
+            <div id="javascript" class="code-content">
+                <pre><code class="language-javascript">const response = await fetch('http://localhost:3000/api/health', {
+  method: 'GET',
+  headers: {
+    'accept': 'application/json'
+  }
+});
+
+const data = await response.json();
+console.log(data);</code></pre>
+            </div>
+            
+            <div id="python" class="code-content">
+                <pre><code class="language-python">import requests
+
+response = requests.get(
+    'http://localhost:3000/api/health',
+    headers={'accept': 'application/json'}
+)
+
+data = response.json()
+print(data)</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Code examples for each endpoint
+        const codeExamples = {
+            'health-check': {
+                curl: `curl -X 'GET' \\
+  'http://localhost:3000/api/health' \\
+  -H 'accept: application/json'`,
+                javascript: `const response = await fetch('http://localhost:3000/api/health', {
+  method: 'GET',
+  headers: {
+    'accept': 'application/json'
+  }
+});
+
+const data = await response.json();
+console.log(data);`,
+                python: `import requests
+
+response = requests.get(
+    'http://localhost:3000/api/health',
+    headers={'accept': 'application/json'}
+)
+
+data = response.json()
+print(data)`
+            },
+            'voice-join': {
+                curl: `curl -X 'POST' \\
+  'http://localhost:3000/api/voice/join' \\
+  -H 'accept: application/json' \\
+  -H 'Content-Type: application/json' \\
+  -d '{
+  "guildId": "1429870683827212391",
+  "channelId": "1429870684653224059"
+}'`,
+                javascript: `const response = await fetch('http://localhost:3000/api/voice/join', {
+  method: 'POST',
+  headers: {
+    'accept': 'application/json',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    guildId: "1429870683827212391",
+    channelId: "1429870684653224059"
+  })
+});
+
+const data = await response.json();
+console.log(data);`,
+                python: `import requests
+
+response = requests.post(
+    'http://localhost:3000/api/voice/join',
+    headers={
+        'accept': 'application/json',
+        'Content-Type': 'application/json'
+    },
+    json={
+        'guildId': '1429870683827212391',
+        'channelId': '1429870684653224059'
+    }
+)
+
+data = response.json()
+print(data)`
+            },
+            'voice-connections': {
+                curl: `curl -X 'GET' \\
+  'http://localhost:3000/api/voice/connections' \\
+  -H 'accept: application/json'`,
+                javascript: `const response = await fetch('http://localhost:3000/api/voice/connections', {
+  method: 'GET',
+  headers: {
+    'accept': 'application/json'
+  }
+});
+
+const data = await response.json();
+console.log(data);`,
+                python: `import requests
+
+response = requests.get(
+    'http://localhost:3000/api/voice/connections',
+    headers={'accept': 'application/json'}
+)
+
+data = response.json()
+print(data)`
+            },
+            'voice-leave': {
+                curl: `curl -X 'POST' \\
+  'http://localhost:3000/api/voice/leave' \\
+  -H 'accept: application/json' \\
+  -H 'Content-Type: application/json' \\
+  -d '{
+  "guildId": "1429870683827212391"
+}'`,
+                javascript: `const response = await fetch('http://localhost:3000/api/voice/leave', {
+  method: 'POST',
+  headers: {
+    'accept': 'application/json',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    guildId: "1429870683827212391"
+  })
+});
+
+const data = await response.json();
+console.log(data);`,
+                python: `import requests
+
+response = requests.post(
+    'http://localhost:3000/api/voice/leave',
+    headers={
+        'accept': 'application/json',
+        'Content-Type': 'application/json'
+    },
+    json={'guildId': '1429870683827212391'}
+)
+
+data = response.json()
+print(data)`
+            },
+            'audio-start': {
+                curl: `curl -X 'POST' \\
+  'http://localhost:3000/api/audio/start' \\
+  -H 'accept: application/json' \\
+  -H 'Content-Type: application/json' \\
+  -d '{
+  "guildId": "1429870683827212391",
+  "saveSeparateUsers": true
+}'`,
+                javascript: `const response = await fetch('http://localhost:3000/api/audio/start', {
+  method: 'POST',
+  headers: {
+    'accept': 'application/json',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    guildId: "1429870683827212391",
+    saveSeparateUsers: true
+  })
+});
+
+const data = await response.json();
+console.log(data);`,
+                python: `import requests
+
+response = requests.post(
+    'http://localhost:3000/api/audio/start',
+    headers={
+        'accept': 'application/json',
+        'Content-Type': 'application/json'
+    },
+    json={
+        'guildId': '1429870683827212391',
+        'saveSeparateUsers': True
+    }
+)
+
+data = response.json()
+print(data)`
+            },
+            'audio-stop': {
+                curl: `curl -X 'POST' \\
+  'http://localhost:3000/api/audio/stop' \\
+  -H 'accept: */*' \\
+  -H 'Content-Type: application/json' \\
+  -d '{
+  "guildId": "1429870683827212391"
+}'`,
+                javascript: `const response = await fetch('http://localhost:3000/api/audio/stop', {
+  method: 'POST',
+  headers: {
+    'accept': '*/*',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    guildId: "1429870683827212391"
+  })
+});
+
+const data = await response.json();
+console.log(data);`,
+                python: `import requests
+
+response = requests.post(
+    'http://localhost:3000/api/audio/stop',
+    headers={
+        'accept': '*/*',
+        'Content-Type': 'application/json'
+    },
+    json={'guildId': '1429870683827212391'}
+)
+
+data = response.json()
+print(data)`
+            },
+            'audio-status': {
+                curl: `curl -X 'GET' \\
+  'http://localhost:3000/api/audio/status/1429870683827212391' \\
+  -H 'accept: */*'`,
+                javascript: `const guildId = '1429870683827212391';
+const response = await fetch(\`http://localhost:3000/api/audio/status/\${guildId}\`, {
+  method: 'GET',
+  headers: {
+    'accept': '*/*'
+  }
+});
+
+const data = await response.json();
+console.log(data);`,
+                python: `import requests
+
+guild_id = '1429870683827212391'
+response = requests.get(
+    f'http://localhost:3000/api/audio/status/{guild_id}',
+    headers={'accept': '*/*'}
+)
+
+data = response.json()
+print(data)`
+            },
+            'audio-recordings': {
+                curl: `curl -X 'GET' \\
+  'http://localhost:3000/api/audio/recordings' \\
+  -H 'accept: */*'`,
+                javascript: `const response = await fetch('http://localhost:3000/api/audio/recordings', {
+  method: 'GET',
+  headers: {
+    'accept': '*/*'
+  }
+});
+
+const data = await response.json();
+console.log(data);`,
+                python: `import requests
+
+response = requests.get(
+    'http://localhost:3000/api/audio/recordings',
+    headers={'accept': '*/*'}
+)
+
+data = response.json()
+print(data)`
+            },
+            'audio-sessions': {
+                curl: `curl -X 'GET' \\
+  'http://localhost:3000/api/audio/sessions' \\
+  -H 'accept: */*'`,
+                javascript: `const response = await fetch('http://localhost:3000/api/audio/sessions', {
+  method: 'GET',
+  headers: {
+    'accept': '*/*'
+  }
+});
+
+const data = await response.json();
+console.log(data);`,
+                python: `import requests
+
+response = requests.get(
+    'http://localhost:3000/api/audio/sessions',
+    headers={'accept': '*/*'}
+)
+
+data = response.json()
+print(data)`
+            },
+            'audio-download': {
+                curl: `curl -X 'GET' \\
+  'http://localhost:3000/api/audio/sessions/CSCI5308_Project_Server_2025-11-01T20-16-39/download' \\
+  -H 'accept: audio/mpeg' \\
+  --output recording.mp3`,
+                javascript: `const sessionId = 'CSCI5308_Project_Server_2025-11-01T20-16-39';
+const response = await fetch(\`http://localhost:3000/api/audio/sessions/\${sessionId}/download\`, {
+  method: 'GET',
+  headers: {
+    'accept': 'audio/mpeg'
+  }
+});
+
+const blob = await response.blob();
+// Create download link
+const url = window.URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = 'recording.mp3';
+a.click();`,
+                python: `import requests
+
+session_id = 'CSCI5308_Project_Server_2025-11-01T20-16-39'
+response = requests.get(
+    f'http://localhost:3000/api/audio/sessions/{session_id}/download',
+    headers={'accept': 'audio/mpeg'}
+)
+
+with open('recording.mp3', 'wb') as f:
+    f.write(response.content)`
+            },
+            'audio-download-user': {
+                curl: `curl -X 'GET' \\
+  'http://localhost:3000/api/audio/sessions/CSCI5308_Project_Server_2025-11-01T20-15-11/users/745826536732622868_asmilybun/files/asmilybun_recording.mp3' \\
+  -H 'accept: audio/mpeg' \\
+  --output user_recording.mp3`,
+                javascript: `const sessionId = 'CSCI5308_Project_Server_2025-11-01T20-15-11';
+const userDir = '745826536732622868_asmilybun';
+const fileName = 'asmilybun_recording.mp3';
+
+const response = await fetch(\`http://localhost:3000/api/audio/sessions/\${sessionId}/users/\${userDir}/files/\${fileName}\`, {
+  method: 'GET',
+  headers: {
+    'accept': 'audio/mpeg'
+  }
+});
+
+const blob = await response.blob();
+const url = window.URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = fileName;
+a.click();`,
+                python: `import requests
+
+session_id = 'CSCI5308_Project_Server_2025-11-01T20-15-11'
+user_dir = '745826536732622868_asmilybun'
+file_name = 'asmilybun_recording.mp3'
+
+response = requests.get(
+    f'http://localhost:3000/api/audio/sessions/{session_id}/users/{user_dir}/files/{file_name}',
+    headers={'accept': 'audio/mpeg'}
+)
+
+with open(file_name, 'wb') as f:
+    f.write(response.content)`
+            },
+            'audio-delete': {
+                curl: `curl -X 'DELETE' \\
+  'http://localhost:3000/api/audio/sessions/CSCI5308_Project_Server_2025-11-01T20-16-39' \\
+  -H 'accept: */*'`,
+                javascript: `const sessionId = 'CSCI5308_Project_Server_2025-11-01T20-16-39';
+const response = await fetch(\`http://localhost:3000/api/audio/sessions/\${sessionId}\`, {
+  method: 'DELETE',
+  headers: {
+    'accept': '*/*'
+  }
+});
+
+const data = await response.json();
+console.log(data);`,
+                python: `import requests
+
+session_id = 'CSCI5308_Project_Server_2025-11-01T20-16-39'
+response = requests.delete(
+    f'http://localhost:3000/api/audio/sessions/{session_id}',
+    headers={'accept': '*/*'}
+)
+
+data = response.json()
+print(data)`
+            }
+        };
+
+        // Sidebar navigation
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Update active state
+                document.querySelectorAll('.sidebar a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Scroll to section
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    document.querySelector('.content').scrollTo({
+                        top: targetSection.offsetTop - 40,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update code panel
+                    updateCodePanel(targetId);
+                }
+            });
+        });
+
+        // Code tab switching
+        document.querySelectorAll('.code-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const lang = this.getAttribute('data-lang');
+                
+                // Update active tab
+                document.querySelectorAll('.code-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update active content
+                document.querySelectorAll('.code-content').forEach(c => c.classList.remove('active'));
+                document.getElementById(lang).classList.add('active');
+            });
+        });
+
+        // Update code panel based on section
+        function updateCodePanel(sectionId) {
+            if (codeExamples[sectionId]) {
+                const examples = codeExamples[sectionId];
+                document.querySelector('#curl code').textContent = examples.curl;
+                document.querySelector('#javascript code').textContent = examples.javascript;
+                document.querySelector('#python code').textContent = examples.python;
+                
+                // Re-highlight
+                document.querySelectorAll('#curl code, #javascript code, #python code').forEach(block => {
+                    hljs.highlightElement(block);
+                });
+            }
+        }
+
+        // Highlight all code blocks on load
+        document.addEventListener('DOMContentLoaded', function() {
+            hljs.highlightAll();
+        });
+
+        // Update active sidebar link on scroll
+        const contentEl = document.querySelector('.content');
+        contentEl.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.content section');
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (contentEl.scrollTop >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            if (current) {
+                document.querySelectorAll('.sidebar a').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                        updateCodePanel(current);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

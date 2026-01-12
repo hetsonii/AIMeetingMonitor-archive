@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Data Processing API Documentation</title>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+        />
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                    Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+                background: #0d1117;
+                color: #c9d1d9;
+                line-height: 1.6;
+            }
+
+            .container {
+                display: grid;
+                grid-template-columns: 280px 1fr 480px;
+                height: 100vh;
+            }
+
+            /* Sidebar */
+            .sidebar {
+                background: #161b22;
+                border-right: 1px solid #30363d;
+                overflow-y: auto;
+                padding: 2rem 0;
+            }
+
+            .sidebar h2 {
+                color: #58a6ff;
+                font-size: 1.1rem;
+                padding: 0 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .sidebar ul {
+                list-style: none;
+            }
+
+            .sidebar li {
+                margin: 0;
+            }
+
+            .sidebar a {
+                display: block;
+                padding: 0.6rem 1.5rem;
+                color: #8b949e;
+                text-decoration: none;
+                transition: all 0.2s;
+                font-size: 0.9rem;
+            }
+
+            .sidebar a:hover {
+                background: #21262d;
+                color: #58a6ff;
+            }
+
+            .sidebar a.active {
+                background: #21262d;
+                color: #58a6ff;
+                border-left: 3px solid #58a6ff;
+                padding-left: calc(1.5rem - 3px);
+            }
+
+            .nav-group {
+                margin-bottom: 1.5rem;
+            }
+
+            .nav-group-title {
+                color: #8b949e;
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                padding: 0.5rem 1.5rem;
+                font-weight: 600;
+            }
+
+            /* Content */
+            .content {
+                overflow-y: auto;
+                padding: 3rem;
+            }
+
+            .content h1 {
+                color: #f0f6fc;
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .content h2 {
+                color: #f0f6fc;
+                font-size: 1.8rem;
+                margin: 2.5rem 0 1rem;
+                padding-bottom: 0.5rem;
+                border-bottom: 1px solid #30363d;
+            }
+
+            .content h3 {
+                color: #f0f6fc;
+                font-size: 1.3rem;
+                margin: 2rem 0 1rem;
+            }
+
+            .content h4 {
+                color: #8b949e;
+                font-size: 1rem;
+                margin: 1.5rem 0 0.5rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                font-weight: 600;
+            }
+
+            .endpoint {
+                background: #161b22;
+                border: 1px solid #30363d;
+                border-radius: 6px;
+                padding: 1rem 1.5rem;
+                margin: 1.5rem 0;
+            }
+
+            .method {
+                display: inline-block;
+                padding: 0.25rem 0.75rem;
+                border-radius: 4px;
+                font-weight: 600;
+                font-size: 0.85rem;
+                margin-right: 1rem;
+            }
+
+            .method.get {
+                background: #1f6feb;
+                color: #fff;
+            }
+
+            .method.post {
+                background: #238636;
+                color: #fff;
+            }
+
+            .method.delete {
+                background: #da3633;
+                color: #fff;
+            }
+
+            .path {
+                font-family: 'Monaco', 'Courier New', monospace;
+                color: #79c0ff;
+                font-size: 1rem;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+                margin: 1rem 0;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                background: #0d1117;
+                border: 1px solid #30363d;
+            }
+
+            th,
+            td {
+                padding: 0.75rem;
+                text-align: left;
+                border-bottom: 1px solid #30363d;
+            }
+
+            th {
+                background: #161b22;
+                color: #f0f6fc;
+                font-weight: 600;
+                font-size: 0.9rem;
+            }
+
+            td {
+                color: #c9d1d9;
+                font-size: 0.9rem;
+            }
+
+            .param-name {
+                font-family: 'Monaco', 'Courier New', monospace;
+                color: #79c0ff;
+            }
+
+            .param-type {
+                color: #a5d6ff;
+                font-size: 0.85rem;
+            }
+
+            .required {
+                color: #f85149;
+                font-size: 0.75rem;
+                font-weight: 600;
+            }
+
+            /* Code Panel */
+            .code-panel {
+                background: #010409;
+                border-left: 1px solid #30363d;
+                overflow-y: auto;
+                padding: 2rem 1.5rem;
+            }
+
+            .code-tabs {
+                display: flex;
+                gap: 0.5rem;
+                margin-bottom: 1rem;
+                border-bottom: 1px solid #30363d;
+            }
+
+            .code-tab {
+                padding: 0.5rem 1rem;
+                background: transparent;
+                border: none;
+                color: #8b949e;
+                cursor: pointer;
+                font-size: 0.9rem;
+                border-bottom: 2px solid transparent;
+                transition: all 0.2s;
+            }
+
+            .code-tab:hover {
+                color: #c9d1d9;
+            }
+
+            .code-tab.active {
+                color: #58a6ff;
+                border-bottom-color: #58a6ff;
+            }
+
+            .code-content {
+                display: none;
+            }
+
+            .code-content.active {
+                display: block;
+            }
+
+            pre {
+                margin: 0;
+                background: #161b22;
+                border: 1px solid #30363d;
+                border-radius: 6px;
+                padding: 1rem;
+                overflow-x: auto;
+            }
+
+            code {
+                font-family: 'Monaco', 'Courier New', monospace;
+                font-size: 0.85rem;
+            }
+
+            .intro {
+                background: #161b22;
+                border: 1px solid #30363d;
+                border-left: 3px solid #58a6ff;
+                padding: 1.5rem;
+                border-radius: 6px;
+                margin: 2rem 0;
+            }
+
+            .badge {
+                display: inline-block;
+                padding: 0.25rem 0.5rem;
+                border-radius: 4px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                margin-left: 0.5rem;
+            }
+
+            .badge.success {
+                background: #238636;
+                color: #fff;
+            }
+
+            ::-webkit-scrollbar {
+                width: 10px;
+                height: 10px;
+            }
+
+            ::-webkit-scrollbar-track {
+                background: #0d1117;
+            }
+
+            ::-webkit-scrollbar-thumb {
+                background: #30363d;
+                border-radius: 5px;
+            }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: #484f58;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <h2>Data Processing API</h2>
+
+                <div class="nav-group">
+                    <div class="nav-group-title">Getting Started</div>
+                    <ul>
+                        <li><a href="#overview" class="active">Overview</a></li>
+                        <li><a href="#base-url">Base URL</a></li>
+                        <li><a href="#authentication">Authentication</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-group-title">Health</div>
+                    <ul>
+                        <li><a href="#health-check">Health Check</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-group-title">Transcription</div>
+                    <ul>
+                        <li><a href="#get-transcript">Get Transcript</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-group-title">Summarization</div>
+                    <ul>
+                        <li>
+                            <a href="#generate-summary">Generate Summary</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-group-title">Data Models</div>
+                    <ul>
+                        <li><a href="#models-airesponse">AIResponse</a></li>
+                        <li><a href="#models-actionitem">ActionItem</a></li>
+                        <li><a href="#models-decision">Decision</a></li>
+                        <li><a href="#models-risk">Risk</a></li>
+                        <li>
+                            <a href="#models-segment">Transcript Segment</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="content" id="mainContent">
+                <section id="overview">
+                    <h1>Data Processing API</h1>
+                    <div class="intro">
+                        <p>
+                            A comprehensive REST API for AI-powered meeting
+                            transcription and summarization. Converts audio
+                            recordings into structured insights including action
+                            items, decisions, risks, and sentiment analysis
+                            using Google Gemini AI and Faster Whisper.
+                        </p>
+                    </div>
+                </section>
+
+                <section id="base-url">
+                    <h2>Base URL</h2>
+                    <pre><code>http://localhost:8000</code></pre>
+                </section>
+
+                <section id="authentication">
+                    <h2>Authentication</h2>
+                    <p>
+                        This service communicates with the Bot API and Backend
+                        API using a service token configured via environment
+                        variables. No authentication is required for direct API
+                        calls in the current implementation.
+                    </p>
+                </section>
+
+                <!-- Health Check -->
+                <section id="health-check">
+                    <h2>Health Check</h2>
+                    <p>
+                        Check if the data processing service is running and
+                        healthy.
+                    </p>
+
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/</span>
+                    </div>
+
+                    <h4>Response Fields</h4>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <span class="param-name">status</span>
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td>Health status of the service</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>Response Example</h4>
+                    <pre><code class="language-json">{
+  "status": "ok"
+}</code></pre>
+                </section>
+
+                <!-- Get Transcript -->
+                <section id="get-transcript">
+                    <h2>Get Transcript</h2>
+                    <p>
+                        Retrieve transcript segments for a meeting session.
+                        Downloads audio from the Bot API, processes it with
+                        Faster Whisper, and returns timestamped segments.
+                    </p>
+
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path"
+                            >/api/meetings/{session_id}/transcript</span
+                        >
+                    </div>
+
+                    <h4>Path Parameters</h4>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <span class="param-name"
+                                            >session_id</span
+                                        >
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>
+                                        Unique identifier for the meeting
+                                        session
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>Query Parameters</h4>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Default</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <span class="param-name">force</span>
+                                    </td>
+                                    <td>
+                                        <span class="param-type">boolean</span>
+                                    </td>
+                                    <td>No</td>
+                                    <td>false</td>
+                                    <td>
+                                        If true, bypasses cache and regenerates
+                                        transcript
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>Response Fields</h4>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="3">
+                                        <em
+                                            >Returns an array of Transcript
+                                            Segment objects (see Data
+                                            Models)</em
+                                        >
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>Success Response (200 OK)</h4>
+                    <pre><code class="language-json">[
+  {
+    "id": "seg-1",
+    "ts": 0.0,
+    "speaker": "Speaker",
+    "text": "Hello everyone, let's start the meeting.",
+    "meetingId": "session-123"
+  },
+  {
+    "id": "seg-2",
+    "ts": 5.2,
+    "speaker": "Speaker",
+    "text": "Today we are discussing the new feature launch.",
+    "meetingId": "session-123"
+  }
+]</code></pre>
+
+                    <h4>Error Response (500 Internal Server Error)</h4>
+                    <pre><code class="language-json">{
+  "error": "Failed to download audio: Connection refused"
+}</code></pre>
+                </section>
+
+                <!-- Generate Summary -->
+                <section id="generate-summary">
+                    <h2>Generate Meeting Summary</h2>
+                    <p>
+                        Generate a comprehensive AI-powered summary with action
+                        items, decisions, risks, and sentiment analysis. Handles
+                        audio download, transcription, and AI summarization in
+                        one request.
+                    </p>
+
+                    <div class="endpoint">
+                        <span class="method get">GET</span>
+                        <span class="path">/generate-summary/{session_id}</span>
+                    </div>
+
+                    <h4>Path Parameters</h4>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <span class="param-name"
+                                            >session_id</span
+                                        >
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>
+                                        Unique identifier for the meeting
+                                        session
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>Query Parameters</h4>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Default</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <span class="param-name">force</span>
+                                    </td>
+                                    <td>
+                                        <span class="param-type">boolean</span>
+                                    </td>
+                                    <td>No</td>
+                                    <td>false</td>
+                                    <td>
+                                        If true, bypasses cache and regenerates
+                                        summary
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>Response Fields</h4>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="3">
+                                        <em
+                                            >Returns an AIResponse object (see
+                                            Data Models)</em
+                                        >
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>Success Response (200 OK)</h4>
+                    <pre><code class="language-json">{
+  "summary": "The team discussed the Q4 roadmap, focusing on new feature development and infrastructure improvements. Key decisions were made regarding technology stack and timeline.",
+  "sentiment": "positive",
+  "sentiment_score": 0.85,
+  "action_items": [
+    {
+      "description": "Update API documentation with new endpoints",
+      "deadline": "2023-12-01",
+      "assignee": "John Doe",
+      "priority": "High"
+    },
+    {
+      "description": "Review database migration plan",
+      "deadline": "2023-11-28",
+      "assignee": "Jane Smith",
+      "priority": "Medium"
+    }
+  ],
+  "decisions": [
+    {
+      "description": "Adopt PostgreSQL for the new microservice",
+      "context": "Better support for relational data and complex queries",
+      "stakeholders": ["Backend Team", "DevOps"],
+      "impact": "Requires migration plan and team training"
+    }
+  ],
+  "risks": [
+    {
+      "description": "Tight timeline for Q4 deliverables",
+      "severity": "Medium",
+      "mitigation": "Weekly check-ins and resource reallocation if needed"
+    }
+  ],
+  "follow_ups": [
+    {
+      "description": "Schedule architecture review meeting",
+      "owner": "Tech Lead",
+      "context": "Discuss microservice design patterns"
+    }
+  ],
+  "key_notes": [
+    {
+      "topic": "Performance",
+      "note": "Current API response time is 200ms, target is 100ms"
+    }
+  ],
+  "references": [
+    {
+      "title": "PostgreSQL Documentation",
+      "url": "https://www.postgresql.org/docs/",
+      "type": "documentation"
+    }
+  ]
+}</code></pre>
+
+                    <h4>Error Response (500 Internal Server Error)</h4>
+                    <pre><code class="language-json">{
+  "error": "Failed to generate summary: API quota exceeded"
+}</code></pre>
+                </section>
+
+                <!-- Data Models -->
+                <section id="models-airesponse">
+                    <h2>Data Models</h2>
+                    <h3>AIResponse</h3>
+                    <p>Complete meeting summary with structured insights.</p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <span class="param-name">summary</span>
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>
+                                        Concise meeting overview (80-120 words,
+                                        3 sentences)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name"
+                                            >sentiment</span
+                                        >
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>
+                                        Overall meeting tone (positive, neutral,
+                                        negative, mixed)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name"
+                                            >sentiment_score</span
+                                        >
+                                    </td>
+                                    <td>
+                                        <span class="param-type">number</span>
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>
+                                        Confidence score for sentiment (0.0-1.0)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name"
+                                            >action_items</span
+                                        >
+                                    </td>
+                                    <td>
+                                        <span class="param-type"
+                                            >array[ActionItem]</span
+                                        >
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>List of tasks and action items</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name"
+                                            >decisions</span
+                                        >
+                                    </td>
+                                    <td>
+                                        <span class="param-type"
+                                            >array[Decision]</span
+                                        >
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>
+                                        Key decisions made during the meeting
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name">risks</span>
+                                    </td>
+                                    <td>
+                                        <span class="param-type"
+                                            >array[Risk]</span
+                                        >
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>Identified risks and concerns</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name"
+                                            >follow_ups</span
+                                        >
+                                    </td>
+                                    <td>
+                                        <span class="param-type"
+                                            >array[FollowUp]</span
+                                        >
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>Next steps and follow-up items</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name"
+                                            >key_notes</span
+                                        >
+                                    </td>
+                                    <td>
+                                        <span class="param-type"
+                                            >array[KeyNote]</span
+                                        >
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>
+                                        Important highlights categorized by
+                                        topic
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name"
+                                            >references</span
+                                        >
+                                    </td>
+                                    <td>
+                                        <span class="param-type"
+                                            >array[Reference]</span
+                                        >
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>Mentioned resources and references</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="models-actionitem">
+                    <h3>ActionItem</h3>
+                    <p>Task or action item identified in the meeting.</p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <span class="param-name"
+                                            >description</span
+                                        >
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>What needs to be done</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name">deadline</span>
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td>No</td>
+                                    <td>ISO-8601 date string (YYYY-MM-DD)</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name">assignee</span>
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td>No</td>
+                                    <td>Person responsible for the action</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name">priority</span>
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td>No</td>
+                                    <td>Priority level (High, Medium, Low)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="models-decision">
+                    <h3>Decision</h3>
+                    <p>Key decision made during the meeting.</p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <span class="param-name"
+                                            >description</span
+                                        >
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>The decision that was made</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name">context</span>
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td>No</td>
+                                    <td>Supporting context or rationale</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name"
+                                            >stakeholders</span
+                                        >
+                                    </td>
+                                    <td>
+                                        <span class="param-type"
+                                            >array[string]</span
+                                        >
+                                    </td>
+                                    <td>No</td>
+                                    <td>
+                                        People or teams impacted by the decision
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name">impact</span>
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td>No</td>
+                                    <td>Expected impact of the decision</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="models-risk">
+                    <h3>Risk</h3>
+                    <p>Risk or concern identified during the meeting.</p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <span class="param-name"
+                                            >description</span
+                                        >
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>Risk or concern that was raised</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name">severity</span>
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td>No</td>
+                                    <td>Severity level (High, Medium, Low)</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name"
+                                            >mitigation</span
+                                        >
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td>No</td>
+                                    <td>
+                                        Proposed mitigation strategy or next
+                                        step
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="models-segment">
+                    <h3>Transcript Segment</h3>
+                    <p>
+                        Individual segment of transcribed audio with timestamp
+                        and speaker information.
+                    </p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="param-name">id</span></td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>Unique segment identifier</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="param-name">ts</span></td>
+                                    <td>
+                                        <span class="param-type">number</span>
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>
+                                        Timestamp in seconds from start of
+                                        recording
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name">speaker</span>
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>
+                                        Speaker identifier (currently "Speaker")
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name">text</span>
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>Transcribed text for this segment</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="param-name"
+                                            >meetingId</span
+                                        >
+                                    </td>
+                                    <td>
+                                        <span class="param-type">string</span>
+                                    </td>
+                                    <td><span class="required">Yes</span></td>
+                                    <td>Session ID this segment belongs to</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Code Panel -->
+            <div class="code-panel" id="codePanel">
+                <div class="code-tabs">
+                    <button class="code-tab active" data-lang="curl">
+                        cURL
+                    </button>
+                    <button class="code-tab" data-lang="python">Python</button>
+                    <button class="code-tab" data-lang="javascript">
+                        JavaScript
+                    </button>
+                </div>
+
+                <div class="code-content active" id="curl-code">
+                    <h4 style="color: #8b949e; margin-bottom: 1rem">
+                        Health Check
+                    </h4>
+                    <pre><code class="language-bash">curl http://localhost:8000/</code></pre>
+
+                    <h4 style="color: #8b949e; margin: 2rem 0 1rem">
+                        Get Transcript
+                    </h4>
+                    <pre><code class="language-bash">curl "http://localhost:8000/api/meetings/session-123/transcript?force=false"</code></pre>
+
+                    <h4 style="color: #8b949e; margin: 2rem 0 1rem">
+                        Generate Summary
+                    </h4>
+                    <pre><code class="language-bash">curl "http://localhost:8000/generate-summary/session-123?force=false"</code></pre>
+
+                    <h4 style="color: #8b949e; margin: 2rem 0 1rem">
+                        Force Regenerate (Bypass Cache)
+                    </h4>
+                    <pre><code class="language-bash">curl "http://localhost:8000/generate-summary/session-123?force=true"</code></pre>
+                </div>
+
+                <div class="code-content" id="python-code">
+                    <h4 style="color: #8b949e; margin-bottom: 1rem">
+                        Health Check
+                    </h4>
+                    <pre><code class="language-python">import requests
+
+response = requests.get("http://localhost:8000/")
+print(response.json())</code></pre>
+
+                    <h4 style="color: #8b949e; margin: 2rem 0 1rem">
+                        Get Transcript
+                    </h4>
+                    <pre><code class="language-python">import requests
+
+session_id = "session-123"
+response = requests.get(
+    f"http://localhost:8000/api/meetings/{session_id}/transcript",
+    params={"force": False}
+)
+segments = response.json()
+print(f"Received {len(segments)} segments")</code></pre>
+
+                    <h4 style="color: #8b949e; margin: 2rem 0 1rem">
+                        Generate Summary
+                    </h4>
+                    <pre><code class="language-python">import requests
+
+session_id = "session-123"
+response = requests.get(
+    f"http://localhost:8000/generate-summary/{session_id}",
+    params={"force": False}
+)
+summary = response.json()
+print(f"Summary: {summary['summary']}")
+print(f"Action Items: {len(summary['action_items'])}")</code></pre>
+                </div>
+
+                <div class="code-content" id="javascript-code">
+                    <h4 style="color: #8b949e; margin-bottom: 1rem">
+                        Health Check
+                    </h4>
+                    <pre><code class="language-javascript">fetch('http://localhost:8000/')
+  .then(response => response.json())
+  .then(data => console.log(data));</code></pre>
+
+                    <h4 style="color: #8b949e; margin: 2rem 0 1rem">
+                        Get Transcript
+                    </h4>
+                    <pre><code class="language-javascript">const sessionId = 'session-123';
+fetch(`http://localhost:8000/api/meetings/${sessionId}/transcript?force=false`)
+  .then(response => response.json())
+  .then(segments => {
+    console.log(`Received ${segments.length} segments`);
+  });</code></pre>
+
+                    <h4 style="color: #8b949e; margin: 2rem 0 1rem">
+                        Generate Summary
+                    </h4>
+                    <pre><code class="language-javascript">const sessionId = 'session-123';
+fetch(`http://localhost:8000/generate-summary/${sessionId}?force=false`)
+  .then(response => response.json())
+  .then(summary => {
+    console.log('Summary:', summary.summary);
+    console.log('Action Items:', summary.action_items.length);
+    console.log('Sentiment:', summary.sentiment);
+  });</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Syntax highlighting
+            hljs.highlightAll();
+
+            // Navigation
+            document.querySelectorAll('.sidebar a').forEach((link) => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document
+                        .querySelectorAll('.sidebar a')
+                        .forEach((l) => l.classList.remove('active'));
+                    this.classList.add('active');
+                    const target = this.getAttribute('href').substring(1);
+                    document
+                        .getElementById(target)
+                        .scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // Code tabs
+            document.querySelectorAll('.code-tab').forEach((tab) => {
+                tab.addEventListener('click', function () {
+                    document
+                        .querySelectorAll('.code-tab')
+                        .forEach((t) => t.classList.remove('active'));
+                    document
+                        .querySelectorAll('.code-content')
+                        .forEach((c) => c.classList.remove('active'));
+                    this.classList.add('active');
+                    const lang = this.getAttribute('data-lang');
+                    document
+                        .getElementById(lang + '-code')
+                        .classList.add('active');
+                });
+            });
+
+            // Scroll spy
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.sidebar a');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach((section) => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (window.pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach((link) => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>

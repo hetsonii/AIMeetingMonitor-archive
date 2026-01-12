@@ -1,0 +1,56 @@
+services:
+  # Production service
+  dataprocessing:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: aimeetingmonitor-dataprocessing
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - CACHE_DIR=/app/cache
+    volumes:
+      # Persist cache between container restarts
+      - ./cache:/app/cache
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import requests; requests.get('http://localhost:8000/', timeout=5)",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - aimeetingmonitor
+
+  # Test service - only runs when explicitly called
+  dataprocessing-test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: test
+    container_name: aimeetingmonitor-dataprocessing-test
+    env_file:
+      - .env
+    environment:
+      - CACHE_DIR=/app/cache
+    volumes:
+      # Mount coverage reports to host
+      - ./coverage:/app/coverage
+      - ./htmlcov:/app/htmlcov
+    profiles:
+      - test
+    networks:
+      - aimeetingmonitor
+
+networks:
+  aimeetingmonitor:
+    driver: bridge

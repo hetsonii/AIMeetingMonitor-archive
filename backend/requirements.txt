@@ -1,0 +1,14 @@
+Flask
+Flask-SQLAlchemy
+psycopg2-binary
+requests
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+pycryptodome
+websockets
+jsonschema
+pytest
+pytest-flask
+flask-session
+gunicorn

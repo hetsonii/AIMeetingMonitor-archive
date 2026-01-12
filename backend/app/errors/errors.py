@@ -1,0 +1,41 @@
+"""
+Consolidated error constants for the AI Meeting Monitor application.
+"""
+
+
+class Errors:
+    """All error constants used throughout the application."""
+    
+    # Input validation errors
+    INVALID_INPUT = "INVALID_INPUT"
+    INVALID_EMAIL = "INVALID_EMAIL"
+    
+    # Authentication and authorization errors
+    UNAUTHORIZED = "UNAUTHORIZED"
+    INVALID_CREDENTIALS = "INVALID_CREDENTIALS"
+    INVALID_TOKEN = "INVALID_TOKEN"
+    ALREADY_ACTIVE = "ALREADY_ACTIVE"
+    
+    # User management errors
+    USER_DELETED = "USER_DELETED"
+    EMAIL_EXISTS = "EMAIL_EXISTS"
+    WEAK_PASSWORD = "WEAK_PASSWORD"
+    INVALID_SECURITY_QUESTIONS = "INVALID_SECURITY_QUESTIONS"
+    INVALID_SECURITY_ANSWERS = "INVALID_SECURITY_ANSWERS"
+    
+    # System errors
+    SERVER_ERROR = "SERVER_ERROR"
+    TRY_AGAIN_LATER = "TRY_AGAIN_LATER"
+    NOT_FOUND = "NOT_FOUND"
+    
+    # Meeting errors
+    MEETING_NOT_FOUND = "MEETING_NOT_FOUND"
+    MEETING_CANNOT_BE_UPDATED = "MEETING_CANNOT_BE_UPDATED"
+    MEETING_BUSY = "MEETING_BUSY"
+    INVALID_DATE_RANGE = "INVALID_DATE_RANGE"
+    
+    # Calendar errors
+    ITEM_ALREADY_EXISTS = "ITEM_ALREADY_EXISTS"
+    INVALID_HIGHLIGHT = "INVALID_HIGHLIGHT"
+    INVALID_TYPE = "INVALID_TYPE"
+    ITEM_NOT_FOUND = "ITEM_NOT_FOUND"
